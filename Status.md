@@ -25,7 +25,7 @@ Newest first.
 
 | Work | Issue | PR | State |
 |---|---|---|---|
-| System design as source of truth + GitHub Wiki | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) | [#11](https://github.com/aysllanferreira/app-flashcards/pull/11) | Implemented, awaiting review and archive |
+| System design as source of truth + GitHub Wiki | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) | [#11](https://github.com/aysllanferreira/app-flashcards/pull/11) | Archived to `2026-10-11-enforce-system-design-source-of-truth`; awaiting merge of PR #11 |
 
 ## Open questions
 
