@@ -8,8 +8,8 @@ The current state of the project: what shipped, what's in flight and what's stil
 |---|---|
 | **Shipped** | 21 issues, 31 pull requests |
 | **Current versions** | api [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0), web [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0); latest dev prereleases `api@0.2.0-dev.3`, `web@0.2.0-dev.2` |
-| **In flight** | Nothing; auth on the API is next |
-| **MVP features shipped** | 1 of 10 (data layer); web sign-in shipped as part of Auth (see [Roadmap](Roadmap)) |
+| **In flight** | Auth on the API and user sync ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48)), in review as [#59](https://github.com/aysllanferreira/app-flashcards/pull/59) |
+| **MVP features shipped** | 1 of 10 (data layer); Auth (item 2) is in review as [#59](https://github.com/aysllanferreira/app-flashcards/pull/59) (see [Roadmap](Roadmap)) |
 
 ## Shipped
 
@@ -31,7 +31,11 @@ Newest first.
 
 ## In flight
 
-Nothing in flight. Next up is auth on the API (see [Roadmap](Roadmap)).
+| Work | Issue | PR | State |
+|---|---|---|---|
+| Auth: Clerk session tokens verified in the API, accounts provisioned on first request, users synced from Clerk webhooks, and the web app calling `GET /me` | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) (sub-issues [#49](https://github.com/aysllanferreira/app-flashcards/issues/49)–[#53](https://github.com/aysllanferreira/app-flashcards/issues/53)) | [#59](https://github.com/aysllanferreira/app-flashcards/pull/59) (sub-PRs [#54](https://github.com/aysllanferreira/app-flashcards/pull/54), [#55](https://github.com/aysllanferreira/app-flashcards/pull/55), [#56](https://github.com/aysllanferreira/app-flashcards/pull/56), [#57](https://github.com/aysllanferreira/app-flashcards/pull/57), [#58](https://github.com/aysllanferreira/app-flashcards/pull/58), all merged into `feat/api-auth`) | In review, awaiting squash-merge into `dev`. OpenSpec change `add-api-auth` |
+
+Next up after it: **Decks and cards** (see [Roadmap](Roadmap)).
 
 ## Open questions
 
@@ -43,4 +47,4 @@ Nothing in flight. Next up is auth on the API (see [Roadmap](Roadmap)).
 The scheduler (FSRS only) and the ORM (Drizzle) were decided by [#36](https://github.com/aysllanferreira/app-flashcards/issues/36), see [Decisions](Decisions#data-layer).
 
 ---
-_Last updated: 2026-10-12 by `add-data-layer` ([#36](https://github.com/aysllanferreira/app-flashcards/issues/36))_
+_Last updated: 2026-10-12 by `add-api-auth` ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48))_

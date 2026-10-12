@@ -2,6 +2,18 @@
 
 One entry per shipped change, newest first. Each entry links its issue, PR and archived OpenSpec change.
 
+## 2026-10-12: Auth on the API: Clerk session tokens, first-request provisioning and Clerk webhook sync (in review)
+
+- **Issue**: [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) (sub-issues [#49](https://github.com/aysllanferreira/app-flashcards/issues/49)–[#53](https://github.com/aysllanferreira/app-flashcards/issues/53)) · **PR**: [#59](https://github.com/aysllanferreira/app-flashcards/pull/59), awaiting squash-merge (sub-PRs [#54](https://github.com/aysllanferreira/app-flashcards/pull/54), [#55](https://github.com/aysllanferreira/app-flashcards/pull/55), [#56](https://github.com/aysllanferreira/app-flashcards/pull/56), [#57](https://github.com/aysllanferreira/app-flashcards/pull/57), [#58](https://github.com/aysllanferreira/app-flashcards/pull/58)) · **OpenSpec change**: `add-api-auth`
+- **Every API route needs a Clerk session token** unless it is `@Public()` (health, docs, the webhook). A global guard verifies it without a network call (`CLERK_JWT_KEY`), checks its `azp` against `WEB_ORIGIN`, and answers 401 otherwise. CORS allows only `WEB_ORIGIN`.
+- **Accounts are provisioned exactly once**, on the first authenticated request or on Clerk's `user.created`, whichever comes first: the user, a "Default" deck preset and the stock note types, in one transaction. The dev seed uses the same code.
+- **`GET /me`** returns the caller's account; **`POST /webhooks/clerk`** verifies the Svix signature and handles `user.created`, `user.updated` (email) and `user.deleted` (cascading delete). Replays are safe.
+- **The web app calls the API** server-side with the session token (`apiFetch`, `API_URL`) and shows the signed-in account on `/`, with a fallback when the API is down.
+- **Contract**: a bearer security scheme on every non-public operation, 401 documented, `security-defined` lint back on. **Data model**: no change.
+- **Tests never call Clerk**: they sign session tokens and Svix webhooks locally. A live check against Clerk's development instance went through a tunnel.
+- **Conventions** in `CLAUDE.md` (API, "Auth"), a proposal rule that endpoints are stated as public or authenticated, and Auth and local-webhook sections in the API README.
+- **System design**: new [9. User sync flow](Architecture#9-user-sync-flow); [3. Study session flow](Architecture#3-study-session-flow) and [8. API structure](Architecture#8-api-structure) updated. New specs `api-authentication` and `clerk-user-sync`; `api-module-structure`, `api-openapi-contract`, `web-authentication` and `database-tooling` updated.
+
 ## 2026-10-12: Data layer: Postgres in Docker, Drizzle migrations and an Anki-style schema
 
 - **Issue**: [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (sub-issues [#37](https://github.com/aysllanferreira/app-flashcards/issues/37)–[#41](https://github.com/aysllanferreira/app-flashcards/issues/41)) · **PR**: [#47](https://github.com/aysllanferreira/app-flashcards/pull/47) (sub-PRs [#42](https://github.com/aysllanferreira/app-flashcards/pull/42), [#43](https://github.com/aysllanferreira/app-flashcards/pull/43), [#44](https://github.com/aysllanferreira/app-flashcards/pull/44), [#45](https://github.com/aysllanferreira/app-flashcards/pull/45), [#46](https://github.com/aysllanferreira/app-flashcards/pull/46)) · **OpenSpec change**: `2026-10-12-add-data-layer`
@@ -84,4 +96,4 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 - `dev` became the default branch; squash merges only; issue and PR templates added.
 
 ---
-_Last updated: 2026-10-12 by `add-data-layer` ([#36](https://github.com/aysllanferreira/app-flashcards/issues/36))_
+_Last updated: 2026-10-12 by `add-api-auth` ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48))_

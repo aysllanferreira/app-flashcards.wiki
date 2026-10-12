@@ -33,6 +33,15 @@ A log of the decisions that shape the project: what was decided, why, and where 
 | 2026-10-12 | API code is organized as **feature modules in `src/modules/<name>/`**, with cross-cutting code in `src/config`, `src/common` and `src/openapi`, enforced by an architecture test | A predictable home for every MVP feature, without per-module ports and adapters | [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) |
 | 2026-10-12 | Only body and response schemas get a component `id`; query and path-parameter schemas never do | `@nestjs/swagger` 12.0.2 doesn't expand a named query schema into parameters; Redocly's `no-unused-components` catches the mistake | [#26](https://github.com/aysllanferreira/app-flashcards/issues/26) |
 
+## Auth
+
+| Date | Decision | Why | Link |
+|---|---|---|---|
+| 2026-10-12 | **Accounts are provisioned on the first request**: one shared `ensureUser` creates the user, the "Default" preset and the stock note types exactly once, from either the first authenticated request or Clerk's `user.created` | Sign-up never waits on an asynchronous, retried webhook, and local development works without a tunnel; `INSERT ... ON CONFLICT DO NOTHING` in one transaction keeps it exactly-once | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) |
+| 2026-10-12 | **Email updates and deletes come only from Clerk `user.*` webhooks**, verified by their Svix signature; handlers are idempotent instead of recording `svix-id`s | Clerk is the source of truth for accounts; the session token carries no email; Svix retries, so replays must be harmless | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) |
+| 2026-10-12 | **Every route needs a session token unless `@Public()`**; the same decorator makes the OpenAPI operation `security: []` | New routes are protected by default, and the contract states each operation's security | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) |
+| 2026-10-12 | **Networkless token verification** with `CLERK_JWT_KEY` (`CLERK_SECRET_KEY` as fallback), and **one `WEB_ORIGIN` list for both CORS and the token's `azp`** | No call to Clerk per request; one setting names the web app's origins, so the browser policy and the token check can't disagree | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) |
+
 ## Data layer
 
 | Date | Decision | Why | Link |
@@ -62,4 +71,4 @@ Recorded in the [system-design README](https://github.com/aysllanferreira/app-fl
 | 2026-10-12 | **GitHub Actions** CI on PRs; deploys from `main` through ECR + SSM with OIDC | No long-lived AWS keys |
 
 ---
-_Last updated: 2026-10-12 by `add-data-layer` ([#36](https://github.com/aysllanferreira/app-flashcards/issues/36))_
+_Last updated: 2026-10-12 by `add-api-auth` ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48))_

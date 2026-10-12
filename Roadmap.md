@@ -4,7 +4,7 @@ What we're doing now, what comes next and what waits until after the MVP. Each i
 
 ## Now
 
-Nothing in flight. The next MVP item is **Auth** on the API (Clerk JWT verification and user sync), item 2 below. Shipped work is listed in [Status](Status).
+**Auth** (item 2 below) is in review as [#59](https://github.com/aysllanferreira/app-flashcards/pull/59): the API verifies Clerk session tokens, provisions accounts on first request and syncs users from Clerk webhooks, and the web app shows the signed-in account from `GET /me`. Next is **Decks and cards**. Shipped work is listed in [Status](Status).
 
 ## Next: MVP build
 
@@ -13,7 +13,7 @@ Ordered by dependency. Each item maps to the [Architecture](Architecture) diagra
 | # | Item | Diagrams | Issue |
 |---|---|---|---|
 | 1 | **Data layer**: Postgres schema and migrations (Docker locally; Neon at deploy time) | 06 | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (shipped in [#47](https://github.com/aysllanferreira/app-flashcards/pull/47)) |
-| 2 | **Auth**: Clerk on web and API, user sync webhook | 02, 03 | Web: [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) (shipped); API JWT verification and user sync: _no issue yet_ |
+| 2 | **Auth**: Clerk on web and API, user sync webhook | 02, 03, 08, 09 | Web: [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) (shipped); API and user sync: [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) (in review as [#59](https://github.com/aysllanferreira/app-flashcards/pull/59)) |
 | 3 | **Decks and cards**: create, edit, delete, list | 06 | _no issue yet_ |
 | 4 | **Study session**: due cards and FSRS reviews (scheduling state and review history already in the schema) | 03, 06 | _no issue yet_ |
 | 5 | **Media on cards**: presigned S3 uploads served through CloudFront | 04 | _no issue yet_ |
@@ -33,4 +33,4 @@ Ordered by dependency. Each item maps to the [Architecture](Architecture) diagra
 | Automated wiki publishing | Out of scope for [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) | _no issue yet_ |
 
 ---
-_Last updated: 2026-10-12 by `add-data-layer` ([#36](https://github.com/aysllanferreira/app-flashcards/issues/36))_
+_Last updated: 2026-10-12 by `add-api-auth` ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48))_
