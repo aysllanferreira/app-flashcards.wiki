@@ -6,10 +6,10 @@ The current state of the project: what shipped, what's in flight and what's stil
 
 | | |
 |---|---|
-| **Shipped** | 15 issues, 25 pull requests |
-| **Current versions** | api [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0), web [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0); latest dev prereleases `api@0.2.0-dev.2`, `web@0.2.0-dev.1` |
-| **In flight** | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) Data layer in review ([#47](https://github.com/aysllanferreira/app-flashcards/pull/47)); its 5 sub-issues are merged into `feat/data-layer` |
-| **MVP features shipped** | 0 of 10; web sign-in shipped as part of Auth (see [Roadmap](Roadmap)) |
+| **Shipped** | 21 issues, 31 pull requests |
+| **Current versions** | api [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0), web [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0); latest dev prereleases `api@0.2.0-dev.3`, `web@0.2.0-dev.2` |
+| **In flight** | Nothing; auth on the API is next |
+| **MVP features shipped** | 1 of 10 (data layer); web sign-in shipped as part of Auth (see [Roadmap](Roadmap)) |
 
 ## Shipped
 
@@ -17,6 +17,7 @@ Newest first.
 
 | Date | Work | Issue | PR | OpenSpec change |
 |---|---|---|---|---|
+| 2026-10-12 | Data layer: Postgres in Docker, Drizzle migrations and the Anki-style schema (13 tables) | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (sub-issues [#37](https://github.com/aysllanferreira/app-flashcards/issues/37)–[#41](https://github.com/aysllanferreira/app-flashcards/issues/41)) | [#47](https://github.com/aysllanferreira/app-flashcards/pull/47) (sub-PRs [#42](https://github.com/aysllanferreira/app-flashcards/pull/42)–[#46](https://github.com/aysllanferreira/app-flashcards/pull/46)) | `2026-10-12-add-data-layer` |
 | 2026-10-12 | API foundation: feature modules, Zod validation, OpenAPI contract | [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) (sub-issues [#24](https://github.com/aysllanferreira/app-flashcards/issues/24)–[#28](https://github.com/aysllanferreira/app-flashcards/issues/28)) | [#35](https://github.com/aysllanferreira/app-flashcards/pull/35) (sub-PRs [#30](https://github.com/aysllanferreira/app-flashcards/pull/30)–[#34](https://github.com/aysllanferreira/app-flashcards/pull/34)) | `add-api-foundation` |
 | 2026-10-12 | Sub-issues delivered through an integration branch | [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) | [#29](https://github.com/aysllanferreira/app-flashcards/pull/29) | `support-sub-issue-delivery` |
 | 2026-10-12 | Clerk authentication in the web app | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) | [#21](https://github.com/aysllanferreira/app-flashcards/pull/21) | `add-clerk-auth-web` |
@@ -30,9 +31,7 @@ Newest first.
 
 ## In flight
 
-| Work | Issue | PR | State |
-|---|---|---|---|
-| Data layer: Postgres in Docker, Drizzle migrations and the Anki-style schema (13 tables) | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (sub-issues [#37](https://github.com/aysllanferreira/app-flashcards/issues/37), [#38](https://github.com/aysllanferreira/app-flashcards/issues/38), [#39](https://github.com/aysllanferreira/app-flashcards/issues/39), [#40](https://github.com/aysllanferreira/app-flashcards/issues/40), [#41](https://github.com/aysllanferreira/app-flashcards/issues/41)) | [#47](https://github.com/aysllanferreira/app-flashcards/pull/47) (sub-PRs [#42](https://github.com/aysllanferreira/app-flashcards/pull/42), [#43](https://github.com/aysllanferreira/app-flashcards/pull/43), [#44](https://github.com/aysllanferreira/app-flashcards/pull/44), [#45](https://github.com/aysllanferreira/app-flashcards/pull/45), [#46](https://github.com/aysllanferreira/app-flashcards/pull/46)) | All criteria on the parent and sub-issues verified; specs synced; the archive and this wiki update go into [#47](https://github.com/aysllanferreira/app-flashcards/pull/47) before squash-merge (it closes [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) and [#37](https://github.com/aysllanferreira/app-flashcards/issues/37)–[#41](https://github.com/aysllanferreira/app-flashcards/issues/41)) |
+Nothing in flight. Next up is auth on the API (see [Roadmap](Roadmap)).
 
 ## Open questions
 

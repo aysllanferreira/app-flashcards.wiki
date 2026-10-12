@@ -4,9 +4,7 @@ What we're doing now, what comes next and what waits until after the MVP. Each i
 
 ## Now
 
-| Item | Issue | State |
-|---|---|---|
-| **Data layer**: Postgres in Docker, Drizzle migrations and the Anki-style schema (note types, notes, FSRS cards, review history, media, imports) | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (sub-issues [#37](https://github.com/aysllanferreira/app-flashcards/issues/37)–[#41](https://github.com/aysllanferreira/app-flashcards/issues/41)) | In review: [#47](https://github.com/aysllanferreira/app-flashcards/pull/47) |
+Nothing in flight. The next MVP item is **Auth** on the API (Clerk JWT verification and user sync), item 2 below. Shipped work is listed in [Status](Status).
 
 ## Next: MVP build
 
@@ -14,7 +12,7 @@ Ordered by dependency. Each item maps to the [Architecture](Architecture) diagra
 
 | # | Item | Diagrams | Issue |
 |---|---|---|---|
-| 1 | **Data layer**: Postgres schema and migrations (Docker locally; Neon at deploy time) | 06 | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (in review, see Now) |
+| 1 | **Data layer**: Postgres schema and migrations (Docker locally; Neon at deploy time) | 06 | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (shipped in [#47](https://github.com/aysllanferreira/app-flashcards/pull/47)) |
 | 2 | **Auth**: Clerk on web and API, user sync webhook | 02, 03 | Web: [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) (shipped); API JWT verification and user sync: _no issue yet_ |
 | 3 | **Decks and cards**: create, edit, delete, list | 06 | _no issue yet_ |
 | 4 | **Study session**: due cards and FSRS reviews (scheduling state and review history already in the schema) | 03, 06 | _no issue yet_ |

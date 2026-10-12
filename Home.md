@@ -16,7 +16,7 @@ A flashcards app for studying languages and anything else, built as an MVP:
 | | |
 |---|---|
 | **Phase** | Foundation: workflow, monorepo, system design, the API foundation and the data layer are in place; MVP features are next |
-| **In flight** | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36): the data layer, Postgres in Docker, Drizzle migrations and the Anki-style schema ([PR #47](https://github.com/aysllanferreira/app-flashcards/pull/47)) |
+| **In flight** | Nothing; the data layer shipped in [PR #47](https://github.com/aysllanferreira/app-flashcards/pull/47) |
 | **Up next** | MVP build, starting with auth on the API (Clerk JWT and user sync). See [Roadmap](Roadmap) |
 
 ## Quick links
