@@ -2,9 +2,20 @@
 
 One entry per shipped change, newest first. Each entry links its issue, PR and archived OpenSpec change.
 
-## 2026-10-12: Auth on the API: Clerk session tokens, first-request provisioning and Clerk webhook sync (in review)
+## 2026-10-12: Decks and cards: create, edit, delete and list decks and notes, with a rebuilt web app (in review)
 
-- **Issue**: [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) (sub-issues [#49](https://github.com/aysllanferreira/app-flashcards/issues/49)–[#53](https://github.com/aysllanferreira/app-flashcards/issues/53)) · **PR**: [#59](https://github.com/aysllanferreira/app-flashcards/pull/59), awaiting squash-merge (sub-PRs [#54](https://github.com/aysllanferreira/app-flashcards/pull/54), [#55](https://github.com/aysllanferreira/app-flashcards/pull/55), [#56](https://github.com/aysllanferreira/app-flashcards/pull/56), [#57](https://github.com/aysllanferreira/app-flashcards/pull/57), [#58](https://github.com/aysllanferreira/app-flashcards/pull/58)) · **OpenSpec change**: `2026-10-12-add-api-auth`
+- **Issue**: [#60](https://github.com/aysllanferreira/app-flashcards/issues/60) (sub-issues [#61](https://github.com/aysllanferreira/app-flashcards/issues/61)–[#66](https://github.com/aysllanferreira/app-flashcards/issues/66)) · **PR**: [#73](https://github.com/aysllanferreira/app-flashcards/pull/73), awaiting squash-merge (sub-PRs [#67](https://github.com/aysllanferreira/app-flashcards/pull/67), [#68](https://github.com/aysllanferreira/app-flashcards/pull/68), [#69](https://github.com/aysllanferreira/app-flashcards/pull/69), [#70](https://github.com/aysllanferreira/app-flashcards/pull/70), [#71](https://github.com/aysllanferreira/app-flashcards/pull/71), [#72](https://github.com/aysllanferreira/app-flashcards/pull/72)) · **OpenSpec change**: `add-decks-and-cards`
+- **Design first**: an HTML prototype in the "Paper" direction (Fraunces, Geist, warm neutrals, terracotta for due, green for new), approved by the user before any screen was built; its tokens became the app's theme.
+- **Web foundation**: Tailwind v4 and shadcn/ui, a light / dark / system theme with no flash, a responsive shell (sidebar from 1024 px, sheet on phones), Clerk themed from the same tokens, a typed API client generated from `openapi.json`, and Playwright at 375 px and 1280 px.
+- **API**: `GET/POST /decks`, `GET/PATCH/DELETE /decks/{id}` (counts with subdecks, cycle-safe moves, a delete that also removes notes left with no cards), `GET /note-types`, notes CRUD with card generation, and `GET /cards` (keyset paging) plus `PATCH /cards/{id}` to move a card. **Data model**: no change.
+- **`packages/card-templates`**, the first shared workspace package: template rendering with cloze, card generation and an HTML sanitizer that needs no DOM, used by the API to generate cards and by the web app for its live preview.
+- **Screens**: the deck list, deck page, note editor (Tiptap, a Cloze action, a live card preview in a sandboxed iframe) and card browser, signed-in only. Checked by signed-in Playwright flows, overflow and axe scans in both themes and widths, and screenshots reviewed by the user.
+- **Conventions** in `CLAUDE.md` ("Web (apps/web)", "Design", "Shared packages"), OpenSpec rules for UI impact and UI tasks, and a new web README.
+- **System design**: [8. API structure](Architecture#8-api-structure) updated; new "Shared code", "Web UI" and "Note content" decisions. New specs `deck-management`, `note-management`, `card-templates`, `web-ui-foundation` and `web-deck-screens`; `api-openapi-contract`, `monorepo-workspace` and `web-authentication` updated.
+
+## 2026-10-12: Auth on the API: Clerk session tokens, first-request provisioning and Clerk webhook sync
+
+- **Issue**: [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) (sub-issues [#49](https://github.com/aysllanferreira/app-flashcards/issues/49)–[#53](https://github.com/aysllanferreira/app-flashcards/issues/53)) · **PR**: [#59](https://github.com/aysllanferreira/app-flashcards/pull/59) (sub-PRs [#54](https://github.com/aysllanferreira/app-flashcards/pull/54), [#55](https://github.com/aysllanferreira/app-flashcards/pull/55), [#56](https://github.com/aysllanferreira/app-flashcards/pull/56), [#57](https://github.com/aysllanferreira/app-flashcards/pull/57), [#58](https://github.com/aysllanferreira/app-flashcards/pull/58)) · **OpenSpec change**: `2026-10-12-add-api-auth`
 - **Every API route needs a Clerk session token** unless it is `@Public()` (health, docs, the webhook). A global guard verifies it without a network call (`CLERK_JWT_KEY`), checks its `azp` against `WEB_ORIGIN`, and answers 401 otherwise. CORS allows only `WEB_ORIGIN`.
 - **Accounts are provisioned exactly once**, on the first authenticated request or on Clerk's `user.created`, whichever comes first: the user, a "Default" deck preset and the stock note types, in one transaction. The dev seed uses the same code.
 - **`GET /me`** returns the caller's account; **`POST /webhooks/clerk`** verifies the Svix signature and handles `user.created`, `user.updated` (email) and `user.deleted` (cascading delete). Replays are safe.
@@ -96,4 +107,4 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 - `dev` became the default branch; squash merges only; issue and PR templates added.
 
 ---
-_Last updated: 2026-10-12 by `add-api-auth` ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48))_
+_Last updated: 2026-10-12 by `add-decks-and-cards` ([#60](https://github.com/aysllanferreira/app-flashcards/issues/60))_

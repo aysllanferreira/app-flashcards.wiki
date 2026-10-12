@@ -6,10 +6,10 @@ The current state of the project: what shipped, what's in flight and what's stil
 
 | | |
 |---|---|
-| **Shipped** | 21 issues, 31 pull requests |
-| **Current versions** | api [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0), web [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0); latest dev prereleases `api@0.2.0-dev.3`, `web@0.2.0-dev.2` |
-| **In flight** | Auth on the API and user sync ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48)), in review as [#59](https://github.com/aysllanferreira/app-flashcards/pull/59) |
-| **MVP features shipped** | 1 of 10 (data layer); Auth (item 2) is in review as [#59](https://github.com/aysllanferreira/app-flashcards/pull/59) (see [Roadmap](Roadmap)) |
+| **Shipped** | 27 issues, 38 pull requests |
+| **Current versions** | api [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0), web [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0); latest dev prereleases `api@0.2.0-dev.4`, `web@0.2.0-dev.3` |
+| **In flight** | Decks and cards ([#60](https://github.com/aysllanferreira/app-flashcards/issues/60)), in review as [#73](https://github.com/aysllanferreira/app-flashcards/pull/73) |
+| **MVP features shipped** | 2 of 10 (data layer, auth); Decks and cards (item 3) is in review as [#73](https://github.com/aysllanferreira/app-flashcards/pull/73) (see [Roadmap](Roadmap)) |
 
 ## Shipped
 
@@ -17,6 +17,7 @@ Newest first.
 
 | Date | Work | Issue | PR | OpenSpec change |
 |---|---|---|---|---|
+| 2026-10-12 | Auth on the API: Clerk session tokens, first-request provisioning, Clerk webhook sync, and the web app calling `GET /me` | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) (sub-issues [#49](https://github.com/aysllanferreira/app-flashcards/issues/49)–[#53](https://github.com/aysllanferreira/app-flashcards/issues/53)) | [#59](https://github.com/aysllanferreira/app-flashcards/pull/59) (sub-PRs [#54](https://github.com/aysllanferreira/app-flashcards/pull/54)–[#58](https://github.com/aysllanferreira/app-flashcards/pull/58)) | `2026-10-12-add-api-auth` |
 | 2026-10-12 | Data layer: Postgres in Docker, Drizzle migrations and the Anki-style schema (13 tables) | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (sub-issues [#37](https://github.com/aysllanferreira/app-flashcards/issues/37)–[#41](https://github.com/aysllanferreira/app-flashcards/issues/41)) | [#47](https://github.com/aysllanferreira/app-flashcards/pull/47) (sub-PRs [#42](https://github.com/aysllanferreira/app-flashcards/pull/42)–[#46](https://github.com/aysllanferreira/app-flashcards/pull/46)) | `2026-10-12-add-data-layer` |
 | 2026-10-12 | API foundation: feature modules, Zod validation, OpenAPI contract | [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) (sub-issues [#24](https://github.com/aysllanferreira/app-flashcards/issues/24)–[#28](https://github.com/aysllanferreira/app-flashcards/issues/28)) | [#35](https://github.com/aysllanferreira/app-flashcards/pull/35) (sub-PRs [#30](https://github.com/aysllanferreira/app-flashcards/pull/30)–[#34](https://github.com/aysllanferreira/app-flashcards/pull/34)) | `add-api-foundation` |
 | 2026-10-12 | Sub-issues delivered through an integration branch | [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) | [#29](https://github.com/aysllanferreira/app-flashcards/pull/29) | `support-sub-issue-delivery` |
@@ -33,9 +34,9 @@ Newest first.
 
 | Work | Issue | PR | State |
 |---|---|---|---|
-| Auth: Clerk session tokens verified in the API, accounts provisioned on first request, users synced from Clerk webhooks, and the web app calling `GET /me` | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) (sub-issues [#49](https://github.com/aysllanferreira/app-flashcards/issues/49)–[#53](https://github.com/aysllanferreira/app-flashcards/issues/53)) | [#59](https://github.com/aysllanferreira/app-flashcards/pull/59) (sub-PRs [#54](https://github.com/aysllanferreira/app-flashcards/pull/54), [#55](https://github.com/aysllanferreira/app-flashcards/pull/55), [#56](https://github.com/aysllanferreira/app-flashcards/pull/56), [#57](https://github.com/aysllanferreira/app-flashcards/pull/57), [#58](https://github.com/aysllanferreira/app-flashcards/pull/58), all merged into `feat/api-auth`) | In review, awaiting squash-merge into `dev`. OpenSpec change `2026-10-12-add-api-auth` (archived) |
+| Decks and cards: the deck, note-type, note and card API with card generation in a shared `card-templates` package, and the web app rebuilt on Tailwind and shadcn/ui (Paper design) with the deck list, deck page, note editor with live preview and card browser | [#60](https://github.com/aysllanferreira/app-flashcards/issues/60) (sub-issues [#61](https://github.com/aysllanferreira/app-flashcards/issues/61)–[#66](https://github.com/aysllanferreira/app-flashcards/issues/66)) | [#73](https://github.com/aysllanferreira/app-flashcards/pull/73) (sub-PRs [#67](https://github.com/aysllanferreira/app-flashcards/pull/67), [#68](https://github.com/aysllanferreira/app-flashcards/pull/68), [#69](https://github.com/aysllanferreira/app-flashcards/pull/69), [#70](https://github.com/aysllanferreira/app-flashcards/pull/70), [#71](https://github.com/aysllanferreira/app-flashcards/pull/71), [#72](https://github.com/aysllanferreira/app-flashcards/pull/72), all merged into `feat/decks-and-cards`) | In review, awaiting squash-merge into `dev`. OpenSpec change `add-decks-and-cards` (archived in this PR) |
 
-Next up after it: **Decks and cards** (see [Roadmap](Roadmap)).
+Next up after it: **Study session** (see [Roadmap](Roadmap)). An agreed follow-up from [#65](https://github.com/aysllanferreira/app-flashcards/issues/65)'s review: the sidebar "cards due today" count (_no issue yet_).
 
 ## Open questions
 
@@ -47,4 +48,4 @@ Next up after it: **Decks and cards** (see [Roadmap](Roadmap)).
 The scheduler (FSRS only) and the ORM (Drizzle) were decided by [#36](https://github.com/aysllanferreira/app-flashcards/issues/36), see [Decisions](Decisions#data-layer).
 
 ---
-_Last updated: 2026-10-12 by `add-api-auth` ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48))_
+_Last updated: 2026-10-12 by `add-decks-and-cards` ([#60](https://github.com/aysllanferreira/app-flashcards/issues/60))_

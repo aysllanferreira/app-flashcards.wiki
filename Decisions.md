@@ -23,6 +23,11 @@ A log of the decisions that shape the project: what was decided, why, and where 
 | 2026-10-12 | Sign-in and sign-up are in-app pages (`/sign-in`, `/sign-up`), not Clerk's hosted Account Portal | Users stay on the app's domain, and later `auth.protect()` redirects land on our own pages, which can be themed | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) |
 | 2026-10-12 | Every route stays public until the first user-owned page exists | Nothing to protect yet; protection is added per page with `auth.protect()` | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) |
 | 2026-10-12 | Sign-in/up URLs are set in code (`ClerkProvider` props); only the two Clerk keys are environment variables, declared in `turbo.json` `build.env` | Routing isn't per-environment config; declaring the keys lets them through Turborepo's strict env mode in CI/Amplify and invalidates the build cache when they change | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) |
+| 2026-10-12 | **Pages with a user's own data require sign-in** (`/decks`, `/notes`, `/cards`, protected in `proxy.ts`); `/`, `/sign-in` and `/sign-up` stay public, and a signed-in `/` goes to `/decks` | The first user-owned pages arrived; this replaces "every route stays public" | [#65](https://github.com/aysllanferreira/app-flashcards/issues/65) |
+| 2026-10-12 | **Tailwind v4 and shadcn/ui** with the **"Paper"** design tokens (Fraunces, Geist, warm neutrals, terracotta due, green new), light / dark / system, every screen at 375 px and 1280 px | One component library and one token source; the direction was chosen from three proposals and approved as an HTML prototype before any screen was built | [#61](https://github.com/aysllanferreira/app-flashcards/issues/61), [#62](https://github.com/aysllanferreira/app-flashcards/issues/62) |
+| 2026-10-12 | **UI work starts from an approved prototype** under `design/<change>/`, and the PR embeds screenshots the user reviews against it | Design is settled before code, and the review compares like with like | [#61](https://github.com/aysllanferreira/app-flashcards/issues/61), [#66](https://github.com/aysllanferreira/app-flashcards/issues/66) |
+| 2026-10-12 | **The browser never calls the API**: Server Components read and Server Actions write, with the session token, through a client typed from `openapi.json` | The token and API URL stay off the client, no CORS for the web app, and the web app can't drift from the contract | [#62](https://github.com/aysllanferreira/app-flashcards/issues/62), [#65](https://github.com/aysllanferreira/app-flashcards/issues/65) |
+| 2026-10-12 | **Signed-in browser tests sign in as a Clerk test user** of the development instance (by email, no password); everything else still never calls Clerk | Real sign-in is the only way to test the signed-in screens end to end; the tests skip without the test user | [#65](https://github.com/aysllanferreira/app-flashcards/issues/65) |
 
 ## API
 
@@ -41,6 +46,16 @@ A log of the decisions that shape the project: what was decided, why, and where 
 | 2026-10-12 | **Email updates and deletes come only from Clerk `user.*` webhooks**, verified by their Svix signature; handlers are idempotent instead of recording `svix-id`s | Clerk is the source of truth for accounts; the session token carries no email; Svix retries, so replays must be harmless | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) |
 | 2026-10-12 | **Every route needs a session token unless `@Public()`**; the same decorator makes the OpenAPI operation `security: []` | New routes are protected by default, and the contract states each operation's security | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) |
 | 2026-10-12 | **Networkless token verification** with `CLERK_JWT_KEY` (`CLERK_SECRET_KEY` as fallback), and **one `WEB_ORIGIN` list for both CORS and the token's `azp`** | No call to Clerk per request; one setting names the web app's origins, so the browser policy and the token check can't disagree | [#48](https://github.com/aysllanferreira/app-flashcards/issues/48) |
+
+## Content and cards
+
+| Date | Decision | Why | Link |
+|---|---|---|---|
+| 2026-10-12 | **Notes are what users write; cards are derived**: one card per template whose front renders non-empty, one per cloze number. Editing a note can add cards but never deletes one; deleting a card from the UI deletes its note | Anki's model, so imports keep their structure; never deleting on edit keeps review history | [#60](https://github.com/aysllanferreira/app-flashcards/issues/60) |
+| 2026-10-12 | **Deleting a deck also deletes the notes left with no cards**, in one transaction; deck writes take a per-user advisory lock | Notes have no `deck_id`, so a cascade alone would leave orphans; the lock stops two concurrent moves from creating a cycle | [#63](https://github.com/aysllanferreira/app-flashcards/issues/63) |
+| 2026-10-12 | **One shared package, `card-templates`**, for rendering, card generation and sanitizing, used by the API and the web app | The rules must be identical on both sides and are tested once; it's the first workspace package under `packages/` | [#64](https://github.com/aysllanferreira/app-flashcards/issues/64) |
+| 2026-10-12 | **Field HTML is limited to bold, italic, underline and line breaks** and sanitized on every write and before display; template HTML renders only in a sandboxed iframe | Safe to render, and ready for imported note types whose templates we don't control | [#64](https://github.com/aysllanferreira/app-flashcards/issues/64), [#65](https://github.com/aysllanferreira/app-flashcards/issues/65) |
+| 2026-10-12 | **The card browser pages with a keyset cursor**, sorting timestamps at millisecond precision | Offset paging skips or repeats rows as cards change; Postgres keeps microseconds that a JavaScript date can't round-trip | [#64](https://github.com/aysllanferreira/app-flashcards/issues/64) |
 
 ## Data layer
 
@@ -71,4 +86,4 @@ Recorded in the [system-design README](https://github.com/aysllanferreira/app-fl
 | 2026-10-12 | **GitHub Actions** CI on PRs; deploys from `main` through ECR + SSM with OIDC | No long-lived AWS keys |
 
 ---
-_Last updated: 2026-10-12 by `add-api-auth` ([#48](https://github.com/aysllanferreira/app-flashcards/issues/48))_
+_Last updated: 2026-10-12 by `add-decks-and-cards` ([#60](https://github.com/aysllanferreira/app-flashcards/issues/60))_
