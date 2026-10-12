@@ -6,7 +6,7 @@ What we're doing now, what comes next and what waits until after the MVP. Each i
 
 | Item | Issue | State |
 |---|---|---|
-| Make `system-design/` the source of truth and keep this wiki current | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) | In review: [PR #11](https://github.com/aysllanferreira/app-flashcards/pull/11) |
+| Clerk authentication in the web app (sign-up, sign-in, sign-out, header) | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) | In review: [PR #21](https://github.com/aysllanferreira/app-flashcards/pull/21) |
 
 ## Next: MVP build
 
@@ -15,7 +15,7 @@ Ordered by dependency. Each item maps to the [Architecture](Architecture) diagra
 | # | Item | Diagrams | Issue |
 |---|---|---|---|
 | 1 | **Data layer**: Postgres schema and migrations (Neon prod, Docker local) | 06 | _no issue yet_ |
-| 2 | **Auth**: Clerk on web and API, user sync webhook | 02, 03 | _no issue yet_ |
+| 2 | **Auth**: Clerk on web and API, user sync webhook | 02, 03 | Web: [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) (in review); API JWT verification and user sync: _no issue yet_ |
 | 3 | **Decks and cards**: create, edit, delete, list | 06 | _no issue yet_ |
 | 4 | **Study session**: due cards and spaced-repetition reviews (SM-2 or FSRS, see [Status](Status#open-questions)) | 03, 06 | _no issue yet_ |
 | 5 | **Media on cards**: presigned S3 uploads served through CloudFront | 04 | _no issue yet_ |
@@ -35,4 +35,4 @@ Ordered by dependency. Each item maps to the [Architecture](Architecture) diagra
 | Automated wiki publishing | Out of scope for [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) | _no issue yet_ |
 
 ---
-_Last updated: 2026-10-12 by `enforce-system-design-source-of-truth` ([#9](https://github.com/aysllanferreira/app-flashcards/issues/9))_
+_Last updated: 2026-10-12 by `add-clerk-auth-web` ([#13](https://github.com/aysllanferreira/app-flashcards/issues/13))_

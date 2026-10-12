@@ -15,6 +15,14 @@ A log of the decisions that shape the project: what was decided, why, and where 
 | 2026-10-11 | Turborepo + pnpm workspaces monorepo (`apps/web`, `apps/api`) | One repo, shared tooling, cached builds | [#1](https://github.com/aysllanferreira/app-flashcards/issues/1) |
 | 2026-10-11 | GitHub issues gate all OpenSpec work; `dev` default branch, squash merges only | Single source of truth for why work exists and when it's done | [#2](https://github.com/aysllanferreira/app-flashcards/issues/2) |
 
+## Web app
+
+| Date | Decision | Why | Link |
+|---|---|---|---|
+| 2026-10-12 | Sign-in and sign-up are in-app pages (`/sign-in`, `/sign-up`), not Clerk's hosted Account Portal | Users stay on the app's domain, and later `auth.protect()` redirects land on our own pages, which can be themed | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) |
+| 2026-10-12 | Every route stays public until the first user-owned page exists | Nothing to protect yet; protection is added per page with `auth.protect()` | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) |
+| 2026-10-12 | Sign-in/up URLs are set in code (`ClerkProvider` props); only the two Clerk keys are environment variables, declared in `turbo.json` `build.env` | Routing isn't per-environment config; declaring the keys lets them through Turborepo's strict env mode in CI/Amplify and invalidates the build cache when they change | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) |
+
 ## Architecture (MVP)
 
 Recorded in the [system-design README](https://github.com/aysllanferreira/app-flashcards/blob/dev/system-design/README.md#decisions) by [#8](https://github.com/aysllanferreira/app-flashcards/issues/8).
@@ -33,4 +41,4 @@ Recorded in the [system-design README](https://github.com/aysllanferreira/app-fl
 | 2026-10-12 | **GitHub Actions** CI on PRs; deploys from `main` through ECR + SSM with OIDC | No long-lived AWS keys |
 
 ---
-_Last updated: 2026-10-12 by `require-excalidraw-mcp-for-diagrams` ([#17](https://github.com/aysllanferreira/app-flashcards/issues/17))_
+_Last updated: 2026-10-12 by `add-clerk-auth-web` ([#13](https://github.com/aysllanferreira/app-flashcards/issues/13))_

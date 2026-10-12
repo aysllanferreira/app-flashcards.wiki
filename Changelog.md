@@ -2,16 +2,24 @@
 
 One entry per shipped change, newest first. Each entry links its issue, PR and archived OpenSpec change.
 
+## 2026-10-12: Clerk authentication in the web app
+
+- **Issue**: [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) · **PR**: [#21](https://github.com/aysllanferreira/app-flashcards/pull/21) (in review) · **OpenSpec change**: `2026-10-12-add-clerk-auth-web`
+- `apps/web` signs users up, in and out with Clerk (`@clerk/nextjs`): `ClerkProvider` in the root layout and `clerkMiddleware()` in `proxy.ts`, with every route still public.
+- In-app `/sign-in` and `/sign-up` pages, and a header that shows "Sign in" and "Sign up" when signed out and the user menu when signed in.
+- `apps/web/.env.example` lists the two Clerk keys (values stay in the gitignored `.env.local`), and `turbo.json` declares them for `build`.
+- No diagram changed: this delivers steps 1 and 2 of [3. Study session flow](Architecture#3-study-session-flow).
+
 ## 2026-10-12: Diagrams edited only through the Excalidraw+ MCP
 
-- **Issue**: [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) · **PR**: [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) (in review) · **OpenSpec change**: `2026-10-12-require-excalidraw-mcp-for-diagrams`
+- **Issue**: [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) · **PR**: [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) · **OpenSpec change**: `2026-10-12-require-excalidraw-mcp-for-diagrams`
 - Every diagram is edited only in its Excalidraw+ scene (`NN-name` in the `app-flashcards` collection) through the Excalidraw+ MCP, checked with a screenshot, and the repo `NN-name.excalidraw` and `NN-name.png` are exported from that scene. The diagram files are never hand-edited or rendered locally.
 - A Claude Code `PreToolUse` hook blocks direct `Edit`/`Write` on `system-design/*.excalidraw` and `*.png`.
 - No diagram changed.
 
 ## 2026-10-12: Per-app versioning
 
-- **Issue**: [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) · **PRs**: [#14](https://github.com/aysllanferreira/app-flashcards/pull/14), [#15](https://github.com/aysllanferreira/app-flashcards/pull/15), [#16](https://github.com/aysllanferreira/app-flashcards/pull/16), [#18](https://github.com/aysllanferreira/app-flashcards/pull/18) · **OpenSpec change**: `add-app-versioning`
+- **Issue**: [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) · **PRs**: [#14](https://github.com/aysllanferreira/app-flashcards/pull/14), [#15](https://github.com/aysllanferreira/app-flashcards/pull/15), [#16](https://github.com/aysllanferreira/app-flashcards/pull/16), [#18](https://github.com/aysllanferreira/app-flashcards/pull/18), [#19](https://github.com/aysllanferreira/app-flashcards/pull/19) · **OpenSpec change**: `2026-10-12-add-app-versioning`
 - `api` and `web` get independent Semantic Versions, stored only as git tags (`<app>@X.Y.Z`) with GitHub Releases. The `versioning` workflow tags each app that `turbo ls --affected` reports on a push to `dev` (`<app>@X.Y.Z-dev.N`, bump from the commit type) and promotes it on a push to `main`.
 - Release PRs `dev -> main` are now merged with a merge commit; feature PRs stay squash-only. Enforced by the `dev` and `main` rulesets.
 - First release: [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0) and [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0) ([#18](https://github.com/aysllanferreira/app-flashcards/pull/18)).
@@ -46,4 +54,4 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 - `dev` became the default branch; squash merges only; issue and PR templates added.
 
 ---
-_Last updated: 2026-10-12 by `require-excalidraw-mcp-for-diagrams` ([#17](https://github.com/aysllanferreira/app-flashcards/issues/17))_
+_Last updated: 2026-10-12 by `add-clerk-auth-web` ([#13](https://github.com/aysllanferreira/app-flashcards/issues/13))_
