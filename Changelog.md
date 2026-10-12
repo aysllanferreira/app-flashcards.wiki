@@ -2,6 +2,13 @@
 
 One entry per shipped change, newest first. Each entry links its issue, PR and archived OpenSpec change.
 
+## 2026-10-12: Diagrams edited only through the Excalidraw+ MCP
+
+- **Issue**: [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) · **PR**: [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) (in review) · **OpenSpec change**: `require-excalidraw-mcp-for-diagrams`
+- Every diagram is edited only in its Excalidraw+ scene (`NN-name` in the `app-flashcards` collection) through the Excalidraw+ MCP, checked with a screenshot, and the repo `NN-name.excalidraw` and `NN-name.png` are exported from that scene. The diagram files are never hand-edited or rendered locally.
+- A Claude Code `PreToolUse` hook blocks direct `Edit`/`Write` on `system-design/*.excalidraw` and `*.png`.
+- No diagram changed.
+
 ## 2026-10-12: Per-app versioning
 
 - **Issue**: [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) · **PRs**: [#14](https://github.com/aysllanferreira/app-flashcards/pull/14), [#15](https://github.com/aysllanferreira/app-flashcards/pull/15), [#16](https://github.com/aysllanferreira/app-flashcards/pull/16), [#18](https://github.com/aysllanferreira/app-flashcards/pull/18) · **OpenSpec change**: `add-app-versioning`
@@ -39,4 +46,4 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 - `dev` became the default branch; squash merges only; issue and PR templates added.
 
 ---
-_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_
+_Last updated: 2026-10-12 by `require-excalidraw-mcp-for-diagrams` ([#17](https://github.com/aysllanferreira/app-flashcards/issues/17))_

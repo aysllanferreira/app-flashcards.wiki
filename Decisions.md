@@ -6,6 +6,7 @@ A log of the decisions that shape the project: what was decided, why, and where 
 
 | Date | Decision | Why | Link |
 |---|---|---|---|
+| 2026-10-12 | Diagrams are edited only in their Excalidraw+ scene through the Excalidraw+ MCP, and the repo `.excalidraw`/`.png` are exported from it; a Claude Code hook blocks direct edits (replaces the "any Excalidraw tool" rule from [#9](https://github.com/aysllanferreira/app-flashcards/issues/9)) | Editing the repo JSON in [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) left the Excalidraw+ scene stale; one editing surface keeps both copies in sync | [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) |
 | 2026-10-12 | Version `api` and `web` independently with a small in-repo tool: turbo picks affected apps, the commit type picks the bump, git tags hold the state; `main` promotes dev versions | Changesets needs a file per PR plus a version PR; release-please gives no per-merge dev versions; semantic-release filters by path and recalculates on `main`. Tags need no bot commits, so no ruleset bypass | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) |
 | 2026-10-12 | Release PRs `dev -> main` use a merge commit; feature PRs stay squash-only (partly replaces the squash-only rule from [#2](https://github.com/aysllanferreira/app-flashcards/issues/2)) | With squash, `main` never contains `dev`'s commits, so every release PR would re-list all history | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) |
 | 2026-10-12 | Every change ends by updating this GitHub Wiki | Keep the roadmap, status and documentation browsable and current | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) |
@@ -32,4 +33,4 @@ Recorded in the [system-design README](https://github.com/aysllanferreira/app-fl
 | 2026-10-12 | **GitHub Actions** CI on PRs; deploys from `main` through ECR + SSM with OIDC | No long-lived AWS keys |
 
 ---
-_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_
+_Last updated: 2026-10-12 by `require-excalidraw-mcp-for-diagrams` ([#17](https://github.com/aysllanferreira/app-flashcards/issues/17))_

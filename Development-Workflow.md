@@ -38,6 +38,7 @@ GitHub issues are the single source of truth for work.
 [`system-design/`](https://github.com/aysllanferreira/app-flashcards/tree/dev/system-design) is the source of truth for architecture, flows, data model and CI/CD (see [Architecture](Architecture)).
 
 - Each diagram is `NN-name.png` plus `NN-name.excalidraw`, indexed in `system-design/README.md`.
+- Diagrams are edited only in their Excalidraw+ scene (`NN-name` in the `app-flashcards` collection) through the Excalidraw+ MCP, then both repo files are exported from the scene. Never hand-edit or locally render them; a Claude Code hook blocks direct edits.
 - Every proposal states `System design: no change` or lists the diagrams to add or update.
 - Archive is blocked while `system-design/` doesn't reflect what shipped.
 
@@ -87,4 +88,4 @@ Never edit `package.json` versions or create, move or delete `<app>@*` tags by h
 | `pnpm test` | Run tests in both apps and the versioning tool |
 
 ---
-_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_
+_Last updated: 2026-10-12 by `require-excalidraw-mcp-for-diagrams` ([#17](https://github.com/aysllanferreira/app-flashcards/issues/17))_

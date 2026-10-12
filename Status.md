@@ -8,7 +8,7 @@ The current state of the project: what shipped, what's in flight and what's stil
 |---|---|
 | **Shipped** | 6 issues, 10 pull requests |
 | **Current versions** | api [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0), web [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0) |
-| **In flight** | 2 issues ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12) archive, [#17](https://github.com/aysllanferreira/app-flashcards/issues/17)) |
+| **In flight** | 2 issues ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12) archive, [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) in review) |
 | **MVP features shipped** | 0 of 10 (see [Roadmap](Roadmap)) |
 
 ## Shipped
@@ -29,7 +29,7 @@ Newest first.
 | Work | Issue | PR | State |
 |---|---|---|---|
 | Per-app versioning | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) | [#14](https://github.com/aysllanferreira/app-flashcards/pull/14), [#15](https://github.com/aysllanferreira/app-flashcards/pull/15), [#16](https://github.com/aysllanferreira/app-flashcards/pull/16), [#18](https://github.com/aysllanferreira/app-flashcards/pull/18) | All criteria verified; archive PR pending (it closes [#12](https://github.com/aysllanferreira/app-flashcards/issues/12)) |
-| Require the Excalidraw+ MCP for diagram changes | [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) | none yet | Issue created; not proposed yet |
+| Require the Excalidraw+ MCP for diagram changes | [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) | [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) | All criteria verified; in review (it closes [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) on merge), then archive |
 
 ## Open questions
 
@@ -40,4 +40,4 @@ Newest first.
 | AWS region and domain name | AWS environment | [system-design README](https://github.com/aysllanferreira/app-flashcards/blob/dev/system-design/README.md#open-questions) |
 
 ---
-_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_
+_Last updated: 2026-10-12 by `require-excalidraw-mcp-for-diagrams` ([#17](https://github.com/aysllanferreira/app-flashcards/issues/17))_
