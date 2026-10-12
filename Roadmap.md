@@ -6,7 +6,7 @@ What we're doing now, what comes next and what waits until after the MVP. Each i
 
 | Item | Issue | State |
 |---|---|---|
-| **API foundation**: feature modules, Zod validation, Swagger and the committed OpenAPI contract; the base every MVP endpoint builds on, ahead of the Data layer | [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) (sub-issues [#24](https://github.com/aysllanferreira/app-flashcards/issues/24)–[#28](https://github.com/aysllanferreira/app-flashcards/issues/28)) | In review: [#35](https://github.com/aysllanferreira/app-flashcards/pull/35) |
+| **Data layer**: Postgres in Docker, Drizzle migrations and the Anki-style schema (note types, notes, FSRS cards, review history, media, imports) | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (sub-issues [#37](https://github.com/aysllanferreira/app-flashcards/issues/37)–[#41](https://github.com/aysllanferreira/app-flashcards/issues/41)) | In review: [#47](https://github.com/aysllanferreira/app-flashcards/pull/47) |
 
 ## Next: MVP build
 
@@ -14,10 +14,10 @@ Ordered by dependency. Each item maps to the [Architecture](Architecture) diagra
 
 | # | Item | Diagrams | Issue |
 |---|---|---|---|
-| 1 | **Data layer**: Postgres schema and migrations (Neon prod, Docker local) | 06 | _no issue yet_ |
+| 1 | **Data layer**: Postgres schema and migrations (Docker locally; Neon at deploy time) | 06 | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (in review, see Now) |
 | 2 | **Auth**: Clerk on web and API, user sync webhook | 02, 03 | Web: [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) (shipped); API JWT verification and user sync: _no issue yet_ |
 | 3 | **Decks and cards**: create, edit, delete, list | 06 | _no issue yet_ |
-| 4 | **Study session**: due cards and spaced-repetition reviews (SM-2 or FSRS, see [Status](Status#open-questions)) | 03, 06 | _no issue yet_ |
+| 4 | **Study session**: due cards and FSRS reviews (scheduling state and review history already in the schema) | 03, 06 | _no issue yet_ |
 | 5 | **Media on cards**: presigned S3 uploads served through CloudFront | 04 | _no issue yet_ |
 | 6 | **Async jobs foundation**: SQS queues, DLQs, worker container | 05 | _no issue yet_ |
 | 7 | **TTS audio**: Polly pronunciation for language cards | 05 | _no issue yet_ |
@@ -35,4 +35,4 @@ Ordered by dependency. Each item maps to the [Architecture](Architecture) diagra
 | Automated wiki publishing | Out of scope for [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) | _no issue yet_ |
 
 ---
-_Last updated: 2026-10-12 by `add-api-foundation` ([#23](https://github.com/aysllanferreira/app-flashcards/issues/23))_
+_Last updated: 2026-10-12 by `add-data-layer` ([#36](https://github.com/aysllanferreira/app-flashcards/issues/36))_

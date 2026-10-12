@@ -15,9 +15,9 @@ A flashcards app for studying languages and anything else, built as an MVP:
 
 | | |
 |---|---|
-| **Phase** | Foundation: workflow, monorepo and system design are in place; MVP features are next |
-| **In flight** | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9): system design as source of truth + this wiki ([PR #11](https://github.com/aysllanferreira/app-flashcards/pull/11)) |
-| **Up next** | MVP build, starting with the data layer and auth. See [Roadmap](Roadmap) |
+| **Phase** | Foundation: workflow, monorepo, system design, the API foundation and the data layer are in place; MVP features are next |
+| **In flight** | [#36](https://github.com/aysllanferreira/app-flashcards/issues/36): the data layer, Postgres in Docker, Drizzle migrations and the Anki-style schema ([PR #47](https://github.com/aysllanferreira/app-flashcards/pull/47)) |
+| **Up next** | MVP build, starting with auth on the API (Clerk JWT and user sync). See [Roadmap](Roadmap) |
 
 ## Quick links
 
@@ -52,4 +52,4 @@ A flashcards app for studying languages and anything else, built as an MVP:
 | DNS | Route 53 |
 
 ---
-_Last updated: 2026-10-12 by `enforce-system-design-source-of-truth` ([#9](https://github.com/aysllanferreira/app-flashcards/issues/9))_
+_Last updated: 2026-10-12 by `add-data-layer` ([#36](https://github.com/aysllanferreira/app-flashcards/issues/36))_

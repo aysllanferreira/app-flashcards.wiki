@@ -2,9 +2,20 @@
 
 One entry per shipped change, newest first. Each entry links its issue, PR and archived OpenSpec change.
 
+## 2026-10-12: Data layer: Postgres in Docker, Drizzle migrations and an Anki-style schema
+
+- **Issue**: [#36](https://github.com/aysllanferreira/app-flashcards/issues/36) (sub-issues [#37](https://github.com/aysllanferreira/app-flashcards/issues/37)–[#41](https://github.com/aysllanferreira/app-flashcards/issues/41)) · **PR**: [#47](https://github.com/aysllanferreira/app-flashcards/pull/47) (in review, awaiting squash-merge; sub-PRs [#42](https://github.com/aysllanferreira/app-flashcards/pull/42), [#43](https://github.com/aysllanferreira/app-flashcards/pull/43), [#44](https://github.com/aysllanferreira/app-flashcards/pull/44), [#45](https://github.com/aysllanferreira/app-flashcards/pull/45), [#46](https://github.com/aysllanferreira/app-flashcards/pull/46)) · **OpenSpec change**: `add-data-layer`
+- **Content model as in Anki**: note types with stable-key fields and card templates, notes holding field values, and cards (one per template or cloze deletion) carrying the FSRS scheduling state. The built-in Basic, Basic (and reversed card) and Cloze note types are copied into each account.
+- **13 tables** in three Drizzle migrations: `users`, `deck_presets`, nested `decks`, `note_types`, `note_type_fields`, `card_templates`, `notes`, `cards`, `review_logs`, `media`, `note_media`, `tts_clips` and `import_jobs`.
+- **Ownership enforced by the database**: every user-owned row has `user_id`, required references are composite foreign keys `(x_id, user_id)`, and "in use" references are NO ACTION. IDs are UUIDv7.
+- **Local Postgres 18** in Docker (`docker compose up -d --wait db`) with a `flashcards_test` database. `DATABASE_URL` defaults to it outside production.
+- **Tooling**: `db:generate`, `db:migrate` and `db:seed` (10,000 cards across every state), plus a database test suite inside `pnpm --filter api test` (30 tests). `EXPLAIN` shows both study queues on their partial indexes.
+- **Conventions** recorded in `CLAUDE.md` ("Database") and `openspec/config.yaml`: proposals now state their data model impact.
+- **System design**: [6. Data model](Architecture#6-data-model) redrawn; flows 3, 4 and 5 and [8. API structure](Architecture#8-api-structure) updated. New specs `data-model` and `database-tooling`; `api-module-structure` updated.
+
 ## 2026-10-12: API foundation: feature modules, Zod validation and an OpenAPI contract
 
-- **Issue**: [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) (sub-issues [#24](https://github.com/aysllanferreira/app-flashcards/issues/24)–[#28](https://github.com/aysllanferreira/app-flashcards/issues/28)) · **PR**: [#35](https://github.com/aysllanferreira/app-flashcards/pull/35) (in review; sub-PRs [#30](https://github.com/aysllanferreira/app-flashcards/pull/30), [#31](https://github.com/aysllanferreira/app-flashcards/pull/31), [#32](https://github.com/aysllanferreira/app-flashcards/pull/32), [#33](https://github.com/aysllanferreira/app-flashcards/pull/33), [#34](https://github.com/aysllanferreira/app-flashcards/pull/34)) · **OpenSpec change**: `2026-10-12-add-api-foundation`
+- **Issue**: [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) (sub-issues [#24](https://github.com/aysllanferreira/app-flashcards/issues/24)–[#28](https://github.com/aysllanferreira/app-flashcards/issues/28)) · **PR**: [#35](https://github.com/aysllanferreira/app-flashcards/pull/35) (sub-PRs [#30](https://github.com/aysllanferreira/app-flashcards/pull/30), [#31](https://github.com/aysllanferreira/app-flashcards/pull/31), [#32](https://github.com/aysllanferreira/app-flashcards/pull/32), [#33](https://github.com/aysllanferreira/app-flashcards/pull/33), [#34](https://github.com/aysllanferreira/app-flashcards/pull/34)) · **OpenSpec change**: `2026-10-12-add-api-foundation`
 - First change delivered as sub-issues through an integration branch (`feat/nestjs-setup`).
 - `apps/api` is organized into feature modules in `src/modules/<name>/` (enforced by an architecture test). `GET /health` replaces the starter's `GET /`, and `NODE_ENV`, `PORT` and `SWAGGER_UI` are validated with Zod at startup.
 - Requests are validated and responses shaped with Zod through Nest 12's built-in Standard Schema support (no `class-validator` or `nestjs-zod`).
@@ -73,4 +84,4 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 - `dev` became the default branch; squash merges only; issue and PR templates added.
 
 ---
-_Last updated: 2026-10-12 by `add-api-foundation` ([#23](https://github.com/aysllanferreira/app-flashcards/issues/23))_
+_Last updated: 2026-10-12 by `add-data-layer` ([#36](https://github.com/aysllanferreira/app-flashcards/issues/36))_
