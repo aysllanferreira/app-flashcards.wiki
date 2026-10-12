@@ -1,0 +1,33 @@
+# Decisions
+
+A log of the decisions that shape the project: what was decided, why, and where it was recorded. Newest first. Dates are UTC.
+
+## Workflow and repository
+
+| Date | Decision | Why | Link |
+|---|---|---|---|
+| 2026-10-12 | Every change ends by updating this GitHub Wiki | Keep the roadmap, status and documentation browsable and current | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) |
+| 2026-10-12 | `system-design/` is the source of truth for architecture | Stop diagrams going stale as changes land | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) |
+| 2026-10-11 | Husky + commitlint; local pushes to `dev` and `main` blocked | Enforce Conventional Commits and the PR-only flow | [#5](https://github.com/aysllanferreira/app-flashcards/issues/5) |
+| 2026-10-11 | Turborepo + pnpm workspaces monorepo (`apps/web`, `apps/api`) | One repo, shared tooling, cached builds | [#1](https://github.com/aysllanferreira/app-flashcards/issues/1) |
+| 2026-10-11 | GitHub issues gate all OpenSpec work; `dev` default branch, squash merges only | Single source of truth for why work exists and when it's done | [#2](https://github.com/aysllanferreira/app-flashcards/issues/2) |
+
+## Architecture (MVP)
+
+Recorded in the [system-design README](https://github.com/aysllanferreira/app-flashcards/blob/dev/system-design/README.md#decisions) by [#8](https://github.com/aysllanferreira/app-flashcards/issues/8).
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-10-12 | Next.js on **AWS Amplify Hosting** | Managed SSR hosting and builds from git |
+| 2026-10-12 | NestJS `api` + `worker` on **one EC2 instance** with Docker Compose | Cheapest way to run NestJS for an MVP; one image, two commands |
+| 2026-10-12 | **NGINX + Let's Encrypt** on the instance, Elastic IP, **no ALB** | Saves the ALB cost; SG allows 80/443 only, SSH replaced by SSM |
+| 2026-10-12 | **Neon Postgres** in prod, **Postgres in Docker (OrbStack)** locally | Serverless Postgres with branching, nothing to operate |
+| 2026-10-12 | **Clerk** for auth, JWTs verified against cached JWKS, user sync by webhook | Hosted sign-up, sign-in and sessions |
+| 2026-10-12 | **SQS** queue per job type, each with a **DLQ** after 5 failures | Separate visibility timeouts and retries; alarms on DLQ depth |
+| 2026-10-12 | **EventBridge Scheduler** triggers daily reminders | Avoids duplicate sends from an in-process cron |
+| 2026-10-12 | **S3 + CloudFront (OAC)** for media, presigned uploads | File bytes never pass through EC2 |
+| 2026-10-12 | **Amazon Polly** for TTS, **Amazon SES** for reminder email | Managed services that fit the async worker |
+| 2026-10-12 | **GitHub Actions** CI on PRs; deploys from `main` through ECR + SSM with OIDC | No long-lived AWS keys |
+
+---
+_Last updated: 2026-10-12 by `enforce-system-design-source-of-truth` ([#9](https://github.com/aysllanferreira/app-flashcards/issues/9))_

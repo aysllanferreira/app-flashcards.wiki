@@ -1,0 +1,1 @@
+app-flashcards wiki · Updated by the last task of every change ([how](Development-Workflow#github-wiki)) · Architecture source: [`system-design/`](https://github.com/aysllanferreira/app-flashcards/tree/dev/system-design)
