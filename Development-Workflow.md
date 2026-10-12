@@ -9,7 +9,8 @@ How work moves from an idea to a release. The binding rules live in [`CLAUDE.md`
 3. [System design](#system-design)
 4. [GitHub Wiki](#github-wiki)
 5. [Branches, commits and pull requests](#branches-commits-and-pull-requests)
-6. [Local development](#local-development)
+6. [Versioning](#versioning)
+7. [Local development](#local-development)
 
 ## Lifecycle
 
@@ -30,7 +31,7 @@ GitHub issues are the single source of truth for work.
 - **Format**: exactly three sections, `Motivation`, `Description` and `Acceptance Criteria`, none empty. Every criterion is a verifiable `- [ ]` checkbox.
 - **Needs approval**: creating an issue, editing its text, closing it.
 - **Automatic**: ticking a verified criterion, posting propose / progress / archive comments.
-- **Closing**: the PR's `Closes #N` closes the issue on merge into `dev`. Archive never closes it.
+- **Closing**: the PR's `Closes #N` closes the issue on merge into `dev`. Archive never closes it. When a change ships across several PRs, the earlier ones (and release PRs) use `Refs #N` and only the last one uses `Closes #N`.
 
 ## System design
 
@@ -57,12 +58,23 @@ Conventions: one purpose per page, a purpose line at the top, a `Last updated` l
 
 | Rule | Detail |
 |---|---|
-| Default branch | `dev` (integration). Every PR targets it. |
-| Release branch | `main`. Feature PRs never target it. |
-| Merge method | Squash only; the commit title is the PR title plus `(#N)` |
+| Default branch | `dev` (integration). Every feature PR targets it. |
+| Release branch | `main`. Only release PRs from `dev` target it. |
+| Merge method | Feature PRs into `dev`: squash only, titled PR title plus `(#N)`. Release PRs `dev -> main`: merge commit only, titled by the PR title. Enforced by the branch rulesets. |
 | Commit messages | Conventional Commits: `type(scope): summary` (`feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `build`, `ci`) |
 | Authorship | Repository owner only; no AI co-author trailers |
 | Hooks | Husky runs commitlint on every commit and blocks local pushes to `dev` and `main` |
+
+## Versioning
+
+`api` and `web` are versioned independently. Versions live only in git tags with GitHub Releases; `apps/*/package.json` stays at `0.0.0`. See [Releases](https://github.com/aysllanferreira/app-flashcards/releases).
+
+| Push to | What the `versioning` workflow does |
+|---|---|
+| `dev` | For each app `turbo ls --affected` reports, tag `<app>@X.Y.Z-dev.N` and publish a prerelease. `!`/`BREAKING CHANGE` is major (minor while 0.x), `feat` is minor, anything else is patch. |
+| `main` | For each app with a dev version newer than its last release, tag `<app>@X.Y.Z` and publish a release. Nothing is recalculated. |
+
+Never edit `package.json` versions or create, move or delete `<app>@*` tags by hand. The rules are in [`openspec/specs/app-versioning/spec.md`](https://github.com/aysllanferreira/app-flashcards/blob/dev/openspec/specs/app-versioning/spec.md); introduced by [#12](https://github.com/aysllanferreira/app-flashcards/issues/12).
 
 ## Local development
 
@@ -72,7 +84,7 @@ Conventions: one purpose per page, a purpose line at the top, a `Last updated` l
 | `pnpm dev` | Web on `http://localhost:3000`, API on `http://localhost:3001` |
 | `pnpm build` | Build web and API |
 | `pnpm lint` | Lint both apps (report only) |
-| `pnpm test` | Run tests in both apps |
+| `pnpm test` | Run tests in both apps and the versioning tool |
 
 ---
-_Last updated: 2026-10-12 by `enforce-system-design-source-of-truth` ([#9](https://github.com/aysllanferreira/app-flashcards/issues/9))_
+_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_

@@ -62,7 +62,9 @@ Postgres tables: `users`, `decks`, `cards`, `review_states`, `review_logs`, `med
 
 ## 7. CI/CD
 
-Pull requests to `dev` run CI. A release merge to `main` builds the backend image, pushes it to ECR, runs migrations and redeploys through SSM; Amplify builds the web app.
+Pull requests to `dev` run CI and are squash-merged; release PRs `dev -> main` use a merge commit. A release merge to `main` builds the backend image, pushes it to ECR, runs migrations and redeploys through SSM; Amplify builds the web app.
+
+The **versioning lane** tags each app on every push: `<app>@X.Y.Z-dev.N` prereleases on `dev` (only apps turbo reports as affected), promoted to `<app>@X.Y.Z` releases on `main`. Tags are the only version state, and since tags created with `GITHUB_TOKEN` don't trigger other workflows, future deploy jobs must run in the same workflow or use `workflow_run` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12)).
 
 ![CI/CD](https://raw.githubusercontent.com/aysllanferreira/app-flashcards/dev/system-design/07-cicd.png)
 
@@ -75,4 +77,4 @@ The full table is in the [system-design README](https://github.com/aysllanferrei
 - **Media is public through CloudFront**, protected only by unguessable UUID keys.
 
 ---
-_Last updated: 2026-10-12 by `enforce-system-design-source-of-truth` ([#9](https://github.com/aysllanferreira/app-flashcards/issues/9))_
+_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_

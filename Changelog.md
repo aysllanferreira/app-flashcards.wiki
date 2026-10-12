@@ -2,6 +2,19 @@
 
 One entry per shipped change, newest first. Each entry links its issue, PR and archived OpenSpec change.
 
+## 2026-10-12: Per-app versioning
+
+- **Issue**: [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) · **PRs**: [#14](https://github.com/aysllanferreira/app-flashcards/pull/14), [#15](https://github.com/aysllanferreira/app-flashcards/pull/15), [#16](https://github.com/aysllanferreira/app-flashcards/pull/16), [#18](https://github.com/aysllanferreira/app-flashcards/pull/18) · **OpenSpec change**: `add-app-versioning`
+- `api` and `web` get independent Semantic Versions, stored only as git tags (`<app>@X.Y.Z`) with GitHub Releases. The `versioning` workflow tags each app that `turbo ls --affected` reports on a push to `dev` (`<app>@X.Y.Z-dev.N`, bump from the commit type) and promotes it on a push to `main`.
+- Release PRs `dev -> main` are now merged with a merge commit; feature PRs stay squash-only. Enforced by the `dev` and `main` rulesets.
+- First release: [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0) and [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0) ([#18](https://github.com/aysllanferreira/app-flashcards/pull/18)).
+- `07-cicd` gained a versioning lane; see [Architecture](Architecture#7-cicd).
+
+## 2026-10-12: System design as source of truth + GitHub Wiki
+
+- **Issue**: [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) · **PR**: [#11](https://github.com/aysllanferreira/app-flashcards/pull/11) · **OpenSpec change**: `2026-10-11-enforce-system-design-source-of-truth`
+- `system-design/` became the source of truth that every OpenSpec phase checks, and every change now ends by updating this wiki.
+
 ## 2026-10-12: MVP system design
 
 - **Issue**: [#8](https://github.com/aysllanferreira/app-flashcards/issues/8) · **PR**: [#10](https://github.com/aysllanferreira/app-flashcards/pull/10) · **OpenSpec change**: none (produced in explore)
@@ -26,4 +39,4 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 - `dev` became the default branch; squash merges only; issue and PR templates added.
 
 ---
-_Last updated: 2026-10-12 by `enforce-system-design-source-of-truth` ([#9](https://github.com/aysllanferreira/app-flashcards/issues/9))_
+_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_

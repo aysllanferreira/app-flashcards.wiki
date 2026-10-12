@@ -6,6 +6,8 @@ A log of the decisions that shape the project: what was decided, why, and where 
 
 | Date | Decision | Why | Link |
 |---|---|---|---|
+| 2026-10-12 | Version `api` and `web` independently with a small in-repo tool: turbo picks affected apps, the commit type picks the bump, git tags hold the state; `main` promotes dev versions | Changesets needs a file per PR plus a version PR; release-please gives no per-merge dev versions; semantic-release filters by path and recalculates on `main`. Tags need no bot commits, so no ruleset bypass | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) |
+| 2026-10-12 | Release PRs `dev -> main` use a merge commit; feature PRs stay squash-only (partly replaces the squash-only rule from [#2](https://github.com/aysllanferreira/app-flashcards/issues/2)) | With squash, `main` never contains `dev`'s commits, so every release PR would re-list all history | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) |
 | 2026-10-12 | Every change ends by updating this GitHub Wiki | Keep the roadmap, status and documentation browsable and current | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) |
 | 2026-10-12 | `system-design/` is the source of truth for architecture | Stop diagrams going stale as changes land | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) |
 | 2026-10-11 | Husky + commitlint; local pushes to `dev` and `main` blocked | Enforce Conventional Commits and the PR-only flow | [#5](https://github.com/aysllanferreira/app-flashcards/issues/5) |
@@ -30,4 +32,4 @@ Recorded in the [system-design README](https://github.com/aysllanferreira/app-fl
 | 2026-10-12 | **GitHub Actions** CI on PRs; deploys from `main` through ECR + SSM with OIDC | No long-lived AWS keys |
 
 ---
-_Last updated: 2026-10-12 by `enforce-system-design-source-of-truth` ([#9](https://github.com/aysllanferreira/app-flashcards/issues/9))_
+_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_
