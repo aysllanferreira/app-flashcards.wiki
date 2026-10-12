@@ -24,6 +24,15 @@ A log of the decisions that shape the project: what was decided, why, and where 
 | 2026-10-12 | Every route stays public until the first user-owned page exists | Nothing to protect yet; protection is added per page with `auth.protect()` | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) |
 | 2026-10-12 | Sign-in/up URLs are set in code (`ClerkProvider` props); only the two Clerk keys are environment variables, declared in `turbo.json` `build.env` | Routing isn't per-environment config; declaring the keys lets them through Turborepo's strict env mode in CI/Amplify and invalidates the build cache when they change | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) |
 
+## API
+
+| Date | Decision | Why | Link |
+|---|---|---|---|
+| 2026-10-12 | Request and response shapes are **Zod schemas validated through Nest 12's built-in Standard Schema support**, not `class-validator`/`class-transformer` or `nestjs-zod` | One schema gives the type, validation, response shape and OpenAPI schema; `nestjs-zod` doesn't support Nest 12 and `class-transformer` has had no release since 2022 | [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) |
+| 2026-10-12 | The **OpenAPI 3.1 contract is generated from the code and committed** as `apps/api/openapi.json`, with a drift test and Redocly lint; Swagger UI is off in production unless `SWAGGER_UI=true` | The contract is reviewable in PRs and can't drift from the code or lose documentation | [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) |
+| 2026-10-12 | API code is organized as **feature modules in `src/modules/<name>/`**, with cross-cutting code in `src/config`, `src/common` and `src/openapi`, enforced by an architecture test | A predictable home for every MVP feature, without per-module ports and adapters | [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) |
+| 2026-10-12 | Only body and response schemas get a component `id`; query and path-parameter schemas never do | `@nestjs/swagger` 12.0.2 doesn't expand a named query schema into parameters; Redocly's `no-unused-components` catches the mistake | [#26](https://github.com/aysllanferreira/app-flashcards/issues/26) |
+
 ## Architecture (MVP)
 
 Recorded in the [system-design README](https://github.com/aysllanferreira/app-flashcards/blob/dev/system-design/README.md#decisions) by [#8](https://github.com/aysllanferreira/app-flashcards/issues/8).
@@ -42,4 +51,4 @@ Recorded in the [system-design README](https://github.com/aysllanferreira/app-fl
 | 2026-10-12 | **GitHub Actions** CI on PRs; deploys from `main` through ECR + SSM with OIDC | No long-lived AWS keys |
 
 ---
-_Last updated: 2026-10-12 by `support-sub-issue-delivery` ([#22](https://github.com/aysllanferreira/app-flashcards/issues/22))_
+_Last updated: 2026-10-12 by `add-api-foundation` ([#23](https://github.com/aysllanferreira/app-flashcards/issues/23))_

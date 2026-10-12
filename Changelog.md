@@ -2,9 +2,20 @@
 
 One entry per shipped change, newest first. Each entry links its issue, PR and archived OpenSpec change.
 
+## 2026-10-12: API foundation: feature modules, Zod validation and an OpenAPI contract
+
+- **Issue**: [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) (sub-issues [#24](https://github.com/aysllanferreira/app-flashcards/issues/24)–[#28](https://github.com/aysllanferreira/app-flashcards/issues/28)) · **PR**: [#35](https://github.com/aysllanferreira/app-flashcards/pull/35) (in review; sub-PRs [#30](https://github.com/aysllanferreira/app-flashcards/pull/30), [#31](https://github.com/aysllanferreira/app-flashcards/pull/31), [#32](https://github.com/aysllanferreira/app-flashcards/pull/32), [#33](https://github.com/aysllanferreira/app-flashcards/pull/33), [#34](https://github.com/aysllanferreira/app-flashcards/pull/34)) · **OpenSpec change**: `add-api-foundation`
+- First change delivered as sub-issues through an integration branch (`feat/nestjs-setup`).
+- `apps/api` is organized into feature modules in `src/modules/<name>/` (enforced by an architecture test). `GET /health` replaces the starter's `GET /`, and `NODE_ENV`, `PORT` and `SWAGGER_UI` are validated with Zod at startup.
+- Requests are validated and responses shaped with Zod through Nest 12's built-in Standard Schema support (no `class-validator` or `nestjs-zod`).
+- Swagger UI at `/docs` and JSON at `/docs-json` (off in production unless `SWAGGER_UI=true`), with the URLs logged at startup.
+- The OpenAPI 3.1 contract is committed as `apps/api/openapi.json` (`pnpm --filter api openapi`), with a drift test, Redocly lint and a hook against hand-edits.
+- Conventions recorded in `CLAUDE.md` ("API (apps/api)") and `openspec/config.yaml`.
+- New diagram [8. API structure](Architecture#8-api-structure); new specs `api-module-structure`, `api-request-validation`, `api-openapi-contract`.
+
 ## 2026-10-12: Sub-issues delivered through an integration branch
 
-- **Issue**: [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) · **PR**: [#29](https://github.com/aysllanferreira/app-flashcards/pull/29) (in review) · **OpenSpec change**: `support-sub-issue-delivery`
+- **Issue**: [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) · **PR**: [#29](https://github.com/aysllanferreira/app-flashcards/pull/29) · **OpenSpec change**: `2026-10-12-support-sub-issue-delivery`
 - Large changes can now ship as a parent issue with sub-issues (`gh issue create --parent`), one OpenSpec change on the parent (`Issue: #P` plus a `Sub-issues:` line), and one task group per sub-issue that ends by opening a PR into the integration branch and stopping until the owner merges it.
 - Sub-PRs use `Refs #S`; the final PR into `dev` lists `Closes` for the parent and every sub-issue. Archive waits for every sub-issue's criteria.
 - Updated `CLAUDE.md`, `openspec/config.yaml`, the PR template and the `issue-driven-workflow` spec. One issue with one PR stays the default.
@@ -62,4 +73,4 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 - `dev` became the default branch; squash merges only; issue and PR templates added.
 
 ---
-_Last updated: 2026-10-12 by `support-sub-issue-delivery` ([#22](https://github.com/aysllanferreira/app-flashcards/issues/22))_
+_Last updated: 2026-10-12 by `add-api-foundation` ([#23](https://github.com/aysllanferreira/app-flashcards/issues/23))_

@@ -13,7 +13,8 @@ How the system fits together, summarized from [`system-design/`](https://github.
 5. [Async jobs](#5-async-jobs)
 6. [Data model](#6-data-model)
 7. [CI/CD](#7-cicd)
-8. [Key decisions and trade-offs](#key-decisions-and-trade-offs)
+8. [API structure](#8-api-structure)
+9. [Key decisions and trade-offs](#key-decisions-and-trade-offs)
 
 ## 1. System context
 
@@ -68,6 +69,17 @@ The **versioning lane** tags each app on every push: `<app>@X.Y.Z-dev.N` prerele
 
 ![CI/CD](https://raw.githubusercontent.com/aysllanferreira/app-flashcards/dev/system-design/07-cicd.png)
 
+## 8. API structure
+
+How the NestJS API is organized inside its container ([#23](https://github.com/aysllanferreira/app-flashcards/issues/23)):
+- **Entry points:** `main.ts` serves HTTP; `worker.ts` for SQS consumers is planned.
+- **Request pipeline:** a global Zod validation pipe (400 with one message per field), then the module's controller and service, then a global serializer that shapes the response with its schema.
+- **Feature modules** live in `src/modules/<name>/` (`health` today; users, decks, cards, reviews, media, imports and webhooks planned).
+- **Cross-cutting code** lives in `src/config` (validated env), `src/common` (Swagger decorators, `ErrorResponse`) and `src/openapi` (document builder).
+- **The contract** is generated from the code and committed as `apps/api/openapi.json`. A drift test and Redocly lint keep it current, and Swagger UI serves it at `/docs`.
+
+![API structure](https://raw.githubusercontent.com/aysllanferreira/app-flashcards/dev/system-design/08-api-structure.png)
+
 ## Key decisions and trade-offs
 
 The full table is in the [system-design README](https://github.com/aysllanferreira/app-flashcards/blob/dev/system-design/README.md#decisions) and summarized in [Decisions](Decisions). Accepted MVP trade-offs:
@@ -77,4 +89,4 @@ The full table is in the [system-design README](https://github.com/aysllanferrei
 - **Media is public through CloudFront**, protected only by unguessable UUID keys.
 
 ---
-_Last updated: 2026-10-12 by `add-app-versioning` ([#12](https://github.com/aysllanferreira/app-flashcards/issues/12))_
+_Last updated: 2026-10-12 by `add-api-foundation` ([#23](https://github.com/aysllanferreira/app-flashcards/issues/23))_
