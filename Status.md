@@ -6,10 +6,10 @@ The current state of the project: what shipped, what's in flight and what's stil
 
 | | |
 |---|---|
-| **Shipped** | 7 issues, 12 pull requests |
+| **Shipped** | 8 issues, 13 pull requests |
 | **Current versions** | api [`api@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/api%400.1.0), web [`web@0.1.0`](https://github.com/aysllanferreira/app-flashcards/releases/tag/web%400.1.0) |
-| **In flight** | 1 issue ([#13](https://github.com/aysllanferreira/app-flashcards/issues/13) in review) |
-| **MVP features shipped** | 0 of 10, web sign-in in review (see [Roadmap](Roadmap)) |
+| **In flight** | [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) in review; [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) API foundation (5 sub-issues) not started |
+| **MVP features shipped** | 0 of 10; web sign-in shipped as part of Auth (see [Roadmap](Roadmap)) |
 
 ## Shipped
 
@@ -17,6 +17,7 @@ Newest first.
 
 | Date | Work | Issue | PR | OpenSpec change |
 |---|---|---|---|---|
+| 2026-10-12 | Clerk authentication in the web app | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) | [#21](https://github.com/aysllanferreira/app-flashcards/pull/21) | `add-clerk-auth-web` |
 | 2026-10-12 | Diagrams edited only through the Excalidraw+ MCP | [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) | [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) | `require-excalidraw-mcp-for-diagrams` |
 | 2026-10-12 | Per-app versioning: dev prereleases on `dev`, releases on `main`; first release api 0.1.0 and web 0.1.0 | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) | [#14](https://github.com/aysllanferreira/app-flashcards/pull/14), [#15](https://github.com/aysllanferreira/app-flashcards/pull/15), [#16](https://github.com/aysllanferreira/app-flashcards/pull/16), [#18](https://github.com/aysllanferreira/app-flashcards/pull/18), [#19](https://github.com/aysllanferreira/app-flashcards/pull/19) | `add-app-versioning` |
 | 2026-10-12 | System design as source of truth + GitHub Wiki | [#9](https://github.com/aysllanferreira/app-flashcards/issues/9) | [#11](https://github.com/aysllanferreira/app-flashcards/pull/11) | `enforce-system-design-source-of-truth` |
@@ -29,7 +30,8 @@ Newest first.
 
 | Work | Issue | PR | State |
 |---|---|---|---|
-| Clerk authentication in the web app | [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) | [#21](https://github.com/aysllanferreira/app-flashcards/pull/21) | All criteria verified; change archived in the PR; awaiting squash-merge (it closes [#13](https://github.com/aysllanferreira/app-flashcards/issues/13)) |
+| Sub-issues delivered through an integration branch | [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) | [#29](https://github.com/aysllanferreira/app-flashcards/pull/29) | Criteria verified; spec synced; archive goes into the PR before squash-merge (it closes [#22](https://github.com/aysllanferreira/app-flashcards/issues/22)) |
+| API foundation: feature modules, Zod validation, OpenAPI contract | [#23](https://github.com/aysllanferreira/app-flashcards/issues/23) (sub-issues [#24](https://github.com/aysllanferreira/app-flashcards/issues/24)–[#28](https://github.com/aysllanferreira/app-flashcards/issues/28)) | none yet | Issues created; proposal follows once [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) merges; integration branch `feat/nestjs-setup` |
 
 ## Open questions
 
@@ -40,4 +42,4 @@ Newest first.
 | AWS region and domain name | AWS environment | [system-design README](https://github.com/aysllanferreira/app-flashcards/blob/dev/system-design/README.md#open-questions) |
 
 ---
-_Last updated: 2026-10-12 by `add-clerk-auth-web` ([#13](https://github.com/aysllanferreira/app-flashcards/issues/13))_
+_Last updated: 2026-10-12 by `support-sub-issue-delivery` ([#22](https://github.com/aysllanferreira/app-flashcards/issues/22))_

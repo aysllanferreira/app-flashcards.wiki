@@ -6,6 +6,7 @@ A log of the decisions that shape the project: what was decided, why, and where 
 
 | Date | Decision | Why | Link |
 |---|---|---|---|
+| 2026-10-12 | Large changes may ship as a parent issue with sub-issues, delivered through an integration branch: one OpenSpec change on the parent, sub-PRs into the integration branch with `Refs #S`, and one final PR into `dev` with `Closes` for the parent and every sub-issue. One issue with one PR stays the default | One huge PR is hard to review and has no checkpoints; `Closes` only fires on merges into `dev`, so sub-PRs must use `Refs`; one squash into `dev` keeps one version bump per feature | [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) |
 | 2026-10-12 | Diagrams are edited only in their Excalidraw+ scene through the Excalidraw+ MCP, and the repo `.excalidraw`/`.png` are exported from it; a Claude Code hook blocks direct edits (replaces the "any Excalidraw tool" rule from [#9](https://github.com/aysllanferreira/app-flashcards/issues/9)) | Editing the repo JSON in [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) left the Excalidraw+ scene stale; one editing surface keeps both copies in sync | [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) |
 | 2026-10-12 | Version `api` and `web` independently with a small in-repo tool: turbo picks affected apps, the commit type picks the bump, git tags hold the state; `main` promotes dev versions | Changesets needs a file per PR plus a version PR; release-please gives no per-merge dev versions; semantic-release filters by path and recalculates on `main`. Tags need no bot commits, so no ruleset bypass | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) |
 | 2026-10-12 | Release PRs `dev -> main` use a merge commit; feature PRs stay squash-only (partly replaces the squash-only rule from [#2](https://github.com/aysllanferreira/app-flashcards/issues/2)) | With squash, `main` never contains `dev`'s commits, so every release PR would re-list all history | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) |
@@ -41,4 +42,4 @@ Recorded in the [system-design README](https://github.com/aysllanferreira/app-fl
 | 2026-10-12 | **GitHub Actions** CI on PRs; deploys from `main` through ECR + SSM with OIDC | No long-lived AWS keys |
 
 ---
-_Last updated: 2026-10-12 by `add-clerk-auth-web` ([#13](https://github.com/aysllanferreira/app-flashcards/issues/13))_
+_Last updated: 2026-10-12 by `support-sub-issue-delivery` ([#22](https://github.com/aysllanferreira/app-flashcards/issues/22))_

@@ -9,8 +9,9 @@ How work moves from an idea to a release. The binding rules live in [`CLAUDE.md`
 3. [System design](#system-design)
 4. [GitHub Wiki](#github-wiki)
 5. [Branches, commits and pull requests](#branches-commits-and-pull-requests)
-6. [Versioning](#versioning)
-7. [Local development](#local-development)
+6. [Sub-issues and integration branches](#sub-issues-and-integration-branches)
+7. [Versioning](#versioning)
+8. [Local development](#local-development)
 
 ## Lifecycle
 
@@ -31,7 +32,7 @@ GitHub issues are the single source of truth for work.
 - **Format**: exactly three sections, `Motivation`, `Description` and `Acceptance Criteria`, none empty. Every criterion is a verifiable `- [ ]` checkbox.
 - **Needs approval**: creating an issue, editing its text, closing it.
 - **Automatic**: ticking a verified criterion, posting propose / progress / archive comments.
-- **Closing**: the PR's `Closes #N` closes the issue on merge into `dev`. Archive never closes it. When a change ships across several PRs, the earlier ones (and release PRs) use `Refs #N` and only the last one uses `Closes #N`.
+- **Closing**: the PR's `Closes #N` closes the issue on merge into `dev`. Archive never closes it. When a change ships across several PRs, the earlier ones (and release PRs) use `Refs #N` and only the last one uses `Closes #N`. A change split into sub-issues follows [its own closing rule](#sub-issues-and-integration-branches).
 
 ## System design
 
@@ -59,12 +60,37 @@ Conventions: one purpose per page, a purpose line at the top, a `Last updated` l
 
 | Rule | Detail |
 |---|---|
-| Default branch | `dev` (integration). Every feature PR targets it. |
+| Default branch | `dev` (integration). Every feature PR targets it, except sub-PRs of a change split into sub-issues. |
+| Integration branch | Only for a change split into sub-issues: cut from `dev`, sub-PRs are squash-merged into it, `dev` is merged in (never rebased) when it moves, and it reaches `dev` through one squash-merged PR. See [below](#sub-issues-and-integration-branches). |
 | Release branch | `main`. Only release PRs from `dev` target it. |
 | Merge method | Feature PRs into `dev`: squash only, titled PR title plus `(#N)`. Release PRs `dev -> main`: merge commit only, titled by the PR title. Enforced by the branch rulesets. |
 | Commit messages | Conventional Commits: `type(scope): summary` (`feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `build`, `ci`) |
 | Authorship | Repository owner only; no AI co-author trailers |
 | Hooks | Husky runs commitlint on every commit and blocks local pushes to `dev` and `main` |
+
+## Sub-issues and integration branches
+
+One issue with one PR into `dev` is the default. When a change is too large for one reviewable PR, the owner can choose (during explore or propose) to split it into a **parent issue** with **sub-issues**, delivered through an **integration branch**. Introduced by [#22](https://github.com/aysllanferreira/app-flashcards/issues/22).
+
+```
+dev
+ |
+ +-- integration branch (cut from dev, pushed before the first sub-PR)
+       |
+       +-- sub-branch 1 --PR--> integration branch   "Refs #S1"   owner squash-merges, apply resumes
+       +-- sub-branch 2 --PR--> integration branch   "Refs #S2"   owner squash-merges, apply resumes
+       +-- ...
+       |
+       +--PR--> dev   "Closes #P" + "Closes #S" for every sub-issue   squash merge, one version bump
+```
+
+| Piece | Rule |
+|---|---|
+| Issues | Parent plus one sub-issue per slice, each in the issue format and approved before creation; sub-issues are created with `gh issue create --parent <parent>`. The parent's criteria cover integration; each sub-issue's cover its slice. |
+| OpenSpec change | One change, linked to the parent: `proposal.md` line 1 `Issue: #P`, line 2 `Sub-issues: #S1, #S2, ...`. |
+| Tasks | One task group per sub-issue, ending with: push, PR into the integration branch with `Refs #S`, progress comment on the sub-issue, **stop until the owner confirms the merge**. A final group opens the PR into `dev` and updates this wiki. |
+| Apply | Reads the parent and the current sub-issue before each group; ticks each criterion on the issue that holds it. |
+| Archive | Waits until every criterion on the parent and every sub-issue is ticked; summary comment on the parent; archive and wiki land on the integration branch before the final PR merges. |
 
 ## Versioning
 
@@ -88,4 +114,4 @@ Never edit `package.json` versions or create, move or delete `<app>@*` tags by h
 | `pnpm test` | Run tests in both apps and the versioning tool |
 
 ---
-_Last updated: 2026-10-12 by `require-excalidraw-mcp-for-diagrams` ([#17](https://github.com/aysllanferreira/app-flashcards/issues/17))_
+_Last updated: 2026-10-12 by `support-sub-issue-delivery` ([#22](https://github.com/aysllanferreira/app-flashcards/issues/22))_

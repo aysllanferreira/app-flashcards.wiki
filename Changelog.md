@@ -2,9 +2,17 @@
 
 One entry per shipped change, newest first. Each entry links its issue, PR and archived OpenSpec change.
 
+## 2026-10-12: Sub-issues delivered through an integration branch
+
+- **Issue**: [#22](https://github.com/aysllanferreira/app-flashcards/issues/22) · **PR**: [#29](https://github.com/aysllanferreira/app-flashcards/pull/29) (in review) · **OpenSpec change**: `support-sub-issue-delivery`
+- Large changes can now ship as a parent issue with sub-issues (`gh issue create --parent`), one OpenSpec change on the parent (`Issue: #P` plus a `Sub-issues:` line), and one task group per sub-issue that ends by opening a PR into the integration branch and stopping until the owner merges it.
+- Sub-PRs use `Refs #S`; the final PR into `dev` lists `Closes` for the parent and every sub-issue. Archive waits for every sub-issue's criteria.
+- Updated `CLAUDE.md`, `openspec/config.yaml`, the PR template and the `issue-driven-workflow` spec. One issue with one PR stays the default.
+- No diagram changed.
+
 ## 2026-10-12: Clerk authentication in the web app
 
-- **Issue**: [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) · **PR**: [#21](https://github.com/aysllanferreira/app-flashcards/pull/21) (in review) · **OpenSpec change**: `2026-10-12-add-clerk-auth-web`
+- **Issue**: [#13](https://github.com/aysllanferreira/app-flashcards/issues/13) · **PR**: [#21](https://github.com/aysllanferreira/app-flashcards/pull/21) · **OpenSpec change**: `2026-10-12-add-clerk-auth-web`
 - `apps/web` signs users up, in and out with Clerk (`@clerk/nextjs`): `ClerkProvider` in the root layout and `clerkMiddleware()` in `proxy.ts`, with every route still public.
 - In-app `/sign-in` and `/sign-up` pages, and a header that shows "Sign in" and "Sign up" when signed out and the user menu when signed in.
 - `apps/web/.env.example` lists the two Clerk keys (values stay in the gitignored `.env.local`), and `turbo.json` declares them for `build`.
@@ -54,4 +62,4 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 - `dev` became the default branch; squash merges only; issue and PR templates added.
 
 ---
-_Last updated: 2026-10-12 by `add-clerk-auth-web` ([#13](https://github.com/aysllanferreira/app-flashcards/issues/13))_
+_Last updated: 2026-10-12 by `support-sub-issue-delivery` ([#22](https://github.com/aysllanferreira/app-flashcards/issues/22))_
