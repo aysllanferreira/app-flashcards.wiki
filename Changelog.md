@@ -4,7 +4,7 @@ One entry per shipped change, newest first. Each entry links its issue, PR and a
 
 ## 2026-10-12: Diagrams edited only through the Excalidraw+ MCP
 
-- **Issue**: [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) · **PR**: [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) (in review) · **OpenSpec change**: `require-excalidraw-mcp-for-diagrams`
+- **Issue**: [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) · **PR**: [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) (in review) · **OpenSpec change**: `2026-10-12-require-excalidraw-mcp-for-diagrams`
 - Every diagram is edited only in its Excalidraw+ scene (`NN-name` in the `app-flashcards` collection) through the Excalidraw+ MCP, checked with a screenshot, and the repo `NN-name.excalidraw` and `NN-name.png` are exported from that scene. The diagram files are never hand-edited or rendered locally.
 - A Claude Code `PreToolUse` hook blocks direct `Edit`/`Write` on `system-design/*.excalidraw` and `*.png`.
 - No diagram changed.

@@ -29,7 +29,7 @@ Newest first.
 | Work | Issue | PR | State |
 |---|---|---|---|
 | Per-app versioning | [#12](https://github.com/aysllanferreira/app-flashcards/issues/12) | [#14](https://github.com/aysllanferreira/app-flashcards/pull/14), [#15](https://github.com/aysllanferreira/app-flashcards/pull/15), [#16](https://github.com/aysllanferreira/app-flashcards/pull/16), [#18](https://github.com/aysllanferreira/app-flashcards/pull/18) | All criteria verified; archive PR pending (it closes [#12](https://github.com/aysllanferreira/app-flashcards/issues/12)) |
-| Require the Excalidraw+ MCP for diagram changes | [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) | [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) | All criteria verified; in review (it closes [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) on merge), then archive |
+| Require the Excalidraw+ MCP for diagram changes | [#17](https://github.com/aysllanferreira/app-flashcards/issues/17) | [#20](https://github.com/aysllanferreira/app-flashcards/pull/20) | All criteria verified; change archived; awaiting squash-merge (it closes [#17](https://github.com/aysllanferreira/app-flashcards/issues/17)) |
 
 ## Open questions
 
